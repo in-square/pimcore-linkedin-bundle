@@ -1,0 +1,41 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        public: false
+
+    InSquare\PimcoreLinkedinBundle\Installer:
+        public: true
+        arguments:
+            $bundle: "@=service('kernel').getBundle('InSquarePimcoreLinkedinBundle')"
+
+    InSquare\PimcoreLinkedinBundle\Service\LinkedinTokenStorage:
+        arguments:
+            $environment: '%kernel.environment%'
+
+    InSquare\PimcoreLinkedinBundle\Service\LinkedinOAuthService:
+        arguments:
+            $clientId: '%env(LINKEDIN_CLIENT_ID)%'
+            $clientSecret: '%env(LINKEDIN_CLIENT_SECRET)%'
+            $redirectUri: '%env(LINKEDIN_REDIRECT_URI)%'
+            $scopes: '%env(default::LINKEDIN_SCOPES)%'
+
+    InSquare\PimcoreLinkedinBundle\Service\LinkedinApiClient:
+        arguments:
+            $apiVersion: '%env(default::LINKEDIN_API_VERSION)%'
+
+    InSquare\PimcoreLinkedinBundle\Service\LinkedinPostSyncService:
+        arguments:
+            $organizationUrn: '%env(LINKEDIN_ORGANIZATION_URN)%'
+            $objectFolderPath: '%in_square_pimcore_linkedin.object_folder%'
+            $assetFolderPath: '%in_square_pimcore_linkedin.assets_folder%'
+
+    InSquare\PimcoreLinkedinBundle\Service\LinkedinSettings:
+        arguments:
+            $config: '%in_square_pimcore_linkedin%'
+
+    InSquare\PimcoreLinkedinBundle\Command\LinkedinSyncLatestCommand: ~
+
+    InSquare\PimcoreLinkedinBundle\Controller\LinkedinAuthController:
+        tags:
+            - controller.service_arguments

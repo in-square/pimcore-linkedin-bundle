@@ -1,0 +1,3 @@
+in_square_pimcore_linkedin:
+    resource: '@InSquarePimcoreLinkedinBundle/Controller/'
+    type: attribute
